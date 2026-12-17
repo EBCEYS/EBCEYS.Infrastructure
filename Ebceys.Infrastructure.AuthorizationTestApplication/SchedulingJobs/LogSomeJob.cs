@@ -4,9 +4,9 @@ namespace Ebceys.Infrastructure.AuthorizationTestApplication.SchedulingJobs;
 
 public class LogSomeJob(ILogger<LogSomeJob> logger) : IJob
 {
-    public Task Execute(IJobExecutionContext context)
+    public ValueTask Execute(IJobExecutionContext context, CancellationToken cancellationToken = default)
     {
         logger.LogInformation("LogSomeJob");
-        return Task.CompletedTask;
+        return ValueTask.CompletedTask;
     }
 }

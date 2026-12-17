@@ -1,3 +1,5 @@
+using Ebceys.Infrastructure.Interfaces;
+
 namespace Ebceys.Infrastructure.Helpers;
 
 /// <summary>

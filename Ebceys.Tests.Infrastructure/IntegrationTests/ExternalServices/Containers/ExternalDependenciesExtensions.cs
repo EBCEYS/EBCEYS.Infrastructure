@@ -19,7 +19,7 @@ public static class ExternalDependenciesExtensions
     extension(RabbitMqContainer container)
     {
         /// <summary>
-        ///     Gets the connection factory for <paramref name="container" />.
+        ///     Gets the connection factory for <see cref="RabbitMqContainer" />.
         /// </summary>
         /// <returns>The new instance of <see cref="IConnectionFactory" />.</returns>
         public IConnectionFactory GetConnectionFactory()

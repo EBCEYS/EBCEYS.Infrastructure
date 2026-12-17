@@ -1,4 +1,5 @@
 using Ebceys.Infrastructure.Extensions;
+using Ebceys.Infrastructure.Interfaces;
 using JetBrains.Annotations;
 using Microsoft.Extensions.Logging;
 

@@ -109,7 +109,7 @@ public class ClientBaseRegistrationRegistrator<TInterface, TImplementation>(ISer
     }
 
     /// <summary>
-    ///     Adds the custom auth token resolver with <see cref="TInterface" /> mapping.
+    ///     Adds the custom auth token resolver with <typeparamref name="TInterface" /> mapping.
     /// </summary>
     /// <param name="factory">The factory.</param>
     /// <typeparam name="TResolver">The <see cref="IClientTokenManager{TInterface}" /> implementation.</typeparam>
@@ -120,19 +120,13 @@ public class ClientBaseRegistrationRegistrator<TInterface, TImplementation>(ISer
         where TResolver : class, IClientTokenManager<TInterface>
     {
         if (_useClientTokenManager)
-        {
             throw new InvalidOperationException(
                 $"The {nameof(IClientTokenManager<>)} is already registered for {nameof(TImplementation)}!");
-        }
 
         if (factory is not null)
-        {
             services.TryAddSingleton(factory);
-        }
         else
-        {
             services.TryAddSingleton<IClientTokenManager<TInterface>, TResolver>();
-        }
 
         _useClientTokenManager = true;
         return this;
@@ -156,46 +150,32 @@ public class ClientBaseRegistrationRegistrator<TInterface, TImplementation>(ISer
     /// <exception cref="InvalidOperationException"></exception>
     public void Register()
     {
-        if (_baseUrlResolver is null)
-        {
-            throw new InvalidOperationException("No service url resolver has been set");
-        }
+        if (_baseUrlResolver is null) throw new InvalidOperationException("No service url resolver has been set");
 
         if (_flurlClientCacheResolver is not null)
-        {
             services.TryAddSingleton<IFlurlClientCache>(sp =>
                 _flurlClientCacheResolver(sp, sp.GetServices<Func<DelegatingHandler>>()));
-        }
         else
-        {
             services.TryAddSingleton<IFlurlClientCache>(sp =>
             {
                 var middlewares = sp.GetServices<Func<DelegatingHandler>>();
                 var cache = new FlurlClientCache().WithDefaults(conf =>
                 {
-                    foreach (var middleware in middlewares)
-                    {
-                        conf.AddMiddleware(middleware);
-                    }
+                    foreach (var middleware in middlewares) conf.AddMiddleware(middleware);
                 });
                 return cache;
             });
-        }
 
         var urlResolver = _baseUrlResolver!;
 
         services.AddSingleton<TInterface, TImplementation>(sp =>
         {
             if (_tokenResolver is not null)
-            {
                 return ActivatorUtilities.CreateInstance<TImplementation>(sp, urlResolver, _tokenResolver);
-            }
 
             if (_useClientTokenManager)
-            {
                 return ActivatorUtilities.CreateInstance<TImplementation>(sp, urlResolver,
                     GetTokenResolverWithTokenManager(sp));
-            }
 
             return ActivatorUtilities.CreateInstance<TImplementation>(sp, urlResolver);
         });

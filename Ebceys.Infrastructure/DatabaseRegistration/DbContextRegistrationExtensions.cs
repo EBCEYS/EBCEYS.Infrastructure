@@ -15,7 +15,7 @@ namespace Ebceys.Infrastructure.DatabaseRegistration;
 public static class DbContextRegistrationExtensions
 {
     /// <summary>
-    ///     Registers the <typeparamref name="TDbContext" /> in <see cref="services" />.
+    ///     Registers the <typeparamref name="TDbContext" /> in <paramref name="services" />.
     /// </summary>
     /// <param name="services">The services.</param>
     /// <param name="registrationOptions">The db context registration options.</param>
@@ -42,15 +42,9 @@ public static class DbContextRegistrationExtensions
         {
             opts.UseNpgsql(options.ConnectionString, builder =>
             {
-                if (options.Retries is not null)
-                {
-                    builder.EnableRetryOnFailure(options.Retries.Value);
-                }
+                if (options.Retries is not null) builder.EnableRetryOnFailure(options.Retries.Value);
 
-                if (options.Timeout is not null)
-                {
-                    builder.CommandTimeout(options.Timeout.Value.Seconds);
-                }
+                if (options.Timeout is not null) builder.CommandTimeout(options.Timeout.Value.Seconds);
             });
         }
     }

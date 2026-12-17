@@ -15,18 +15,18 @@ namespace Ebceys.Infrastructure.Helpers.Multithreading;
 public abstract class BlockingExecutor<TContext, TResult>(BlockingLockConfiguration? configuration = null) : IDisposable
 {
     /// <summary>
+    ///     The semaphore.
+    /// </summary>
+    protected internal SemaphoreSlim Semaphore = new(configuration?.MaxDegreeOfParallelism ?? 1,
+        configuration?.MaxDegreeOfParallelism ?? 1);
+
+    /// <summary>
     ///     The channel.
     /// </summary>
     protected internal Channel<TResult> Channel { get; } =
         configuration?.ResultsCacheCapacity != null
             ? System.Threading.Channels.Channel.CreateBounded<TResult>(configuration.ResultsCacheCapacity.Value)
             : System.Threading.Channels.Channel.CreateUnbounded<TResult>();
-
-    /// <summary>
-    ///     The semaphore.
-    /// </summary>
-    protected internal SemaphoreSlim Semaphore = new(configuration?.MaxDegreeOfParallelism ?? 1,
-        configuration?.MaxDegreeOfParallelism ?? 1);
 
     /// <inheritdoc />
     public void Dispose()
@@ -42,7 +42,7 @@ public abstract class BlockingExecutor<TContext, TResult>(BlockingLockConfigurat
     /// </summary>
     /// <param name="context">The function context.</param>
     /// <param name="token">The cancellation token.</param>
-    /// <returns>The new instance of <see cref="TResult" />.</returns>
+    /// <returns>The new instance of <typeparamref name="TResult" />.</returns>
     protected abstract TResult ProcessFunc(TContext context, CancellationToken token);
 
     /// <summary>
@@ -61,10 +61,7 @@ public abstract class BlockingExecutor<TContext, TResult>(BlockingLockConfigurat
         {
             await Semaphore.WaitAsync(token);
             var result = ProcessFunc(context, token);
-            if (result is Task task)
-            {
-                await task;
-            }
+            if (result is Task task) await task;
 
             await Channel.Writer.WriteAsync(result, token);
         }
@@ -102,7 +99,7 @@ public abstract class BlockingAsyncExecutor<TContext, TResult>(BlockingLockConfi
     /// </summary>
     /// <param name="context">The function context.</param>
     /// <param name="token">The cancellation token.</param>
-    /// <returns>The new instance of <see cref="TResult" />.</returns>
+    /// <returns>The new instance of <typeparamref name="TResult" />.</returns>
     protected abstract Task<TResult> ProcessFuncAsync(TContext context, CancellationToken token);
 
     /// <inheritdoc />
@@ -269,10 +266,7 @@ public record BlockingLockConfiguration
     public BlockingLockConfiguration(ushort maxDegreeOfParallelism, ushort? resultsCacheCapacity = null)
     {
         ArgumentOutOfRangeException.ThrowIfEqual(maxDegreeOfParallelism, 0);
-        if (resultsCacheCapacity.HasValue)
-        {
-            ArgumentOutOfRangeException.ThrowIfEqual(resultsCacheCapacity.Value, 0);
-        }
+        if (resultsCacheCapacity.HasValue) ArgumentOutOfRangeException.ThrowIfEqual(resultsCacheCapacity.Value, 0);
 
         MaxDegreeOfParallelism = maxDegreeOfParallelism;
         ResultsCacheCapacity = resultsCacheCapacity;

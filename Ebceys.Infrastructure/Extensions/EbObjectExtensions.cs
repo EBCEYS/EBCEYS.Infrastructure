@@ -37,7 +37,7 @@ public static class EbObjectExtensions
     extension(object obj)
     {
         /// <summary>
-        ///     Serializes the <paramref name="obj" /> to diagnostic JSON string.
+        ///     Serializes the <see cref="object" /> to diagnostic JSON string.
         /// </summary>
         /// <returns>The serialized JSON string.</returns>
         [Pure]
@@ -48,7 +48,7 @@ public static class EbObjectExtensions
         }
 
         /// <summary>
-        ///     Serializes the <paramref name="obj" /> to default JSON string.
+        ///     Serializes the <see cref="object" /> to default JSON string.
         /// </summary>
         /// <returns>The serialized JSON string.</returns>
         [Pure]
@@ -62,7 +62,7 @@ public static class EbObjectExtensions
     extension(string? val)
     {
         /// <summary>
-        ///     Indicates that <paramref name="val" /> is null or empty.
+        ///     Indicates that <see cref="string" /> is null or empty.
         /// </summary>
         /// <returns>true if string is null or empty.</returns>
         [MemberNotNullWhen(false)]
@@ -73,7 +73,7 @@ public static class EbObjectExtensions
         }
 
         /// <summary>
-        ///     Indicates that <paramref name="val" /> is null or white space.
+        ///     Indicates that <see cref="string" /> is null or white space.
         /// </summary>
         /// <returns>true if string is null or white space.</returns>
         [MemberNotNullWhen(false)]
@@ -99,33 +99,30 @@ public static class EbObjectExtensions
     }
 
     /// <param name="enumerable">The enumerable.</param>
-    /// <typeparam name="T">The item in <paramref name="enumerable" /> type.</typeparam>
+    /// <typeparam name="T">The item in <see cref="IEnumerable{T}" /> type.</typeparam>
     extension<T>(IEnumerable<T> enumerable)
     {
         /// <summary>
-        ///     Foreaches the <paramref name="enumerable" /> and executes the specified <paramref name="action" /> for each item.
+        ///     Foreaches the <see cref="IEnumerable{T}" /> and executes the specified <paramref name="action" /> for each item.
         /// </summary>
         /// <param name="action">
         ///     The action that will be applied for each <typeparamref name="T" /> if
-        ///     <paramref name="enumerable" />.
+        ///     <see cref="IEnumerable{T}" />.
         /// </param>
         public void Foreach(Action<T> action)
         {
-            foreach (var item in enumerable)
-            {
-                action(item);
-            }
+            foreach (var item in enumerable) action(item);
         }
 
         /// <summary>
-        ///     Foreaches the <paramref name="enumerable" /> and executes the specified <paramref name="action" /> for each item
+        ///     Foreaches the <see cref="IEnumerable{T}" /> and executes the specified <paramref name="action" /> for each item
         ///     with yield return.
         /// </summary>
         /// <param name="action">
         ///     The action that will be applied for each <typeparamref name="T" /> if
-        ///     <paramref name="enumerable" />.
+        ///     <see cref="IEnumerable{T}" />.
         /// </param>
-        /// <returns>The <paramref name="enumerable" /> with applied <paramref name="action" /> for each element.</returns>
+        /// <returns>The <see cref="IEnumerable{T}" /> with applied <paramref name="action" /> for each element.</returns>
         [Pure]
         public IEnumerable<T> ForeachLazy(Action<T> action)
         {
@@ -137,24 +134,21 @@ public static class EbObjectExtensions
         }
 
         /// <summary>
-        ///     Foreaches the <paramref name="enumerable" /> and executes the specified asynchronous <paramref name="action" /> for
+        ///     Foreaches the <see cref="IEnumerable{T}" /> and executes the specified asynchronous <paramref name="action" /> for
         ///     each item.
         /// </summary>
-        /// <param name="action">The function that will be applied for each element in <paramref name="enumerable" />.</param>
+        /// <param name="action">The function that will be applied for each element in <see cref="IEnumerable{T}" />.</param>
         public async Task ForeachAsync(Func<T, Task> action)
         {
-            foreach (var item in enumerable)
-            {
-                await action(item);
-            }
+            foreach (var item in enumerable) await action(item);
         }
 
         /// <summary>
-        ///     Foreaches the <paramref name="enumerable" /> and executes the specified asynchronous <paramref name="action" /> for
+        ///     Foreaches the <see cref="IEnumerable{T}" /> and executes the specified asynchronous <paramref name="action" /> for
         ///     each item with yield return.
         /// </summary>
-        /// <param name="action">The function that will be applied for each element in <paramref name="enumerable" />.</param>
-        /// <returns>The <paramref name="enumerable" /> with applied <paramref name="action" /> for each element.</returns>
+        /// <param name="action">The function that will be applied for each element in <see cref="IEnumerable{T}" />.</param>
+        /// <returns>The <see cref="IEnumerable{T}" /> with applied <paramref name="action" /> for each element.</returns>
         /// \
         [Pure]
         public async IAsyncEnumerable<T> ForeachLazyAsync(Func<T, Task> action)
@@ -168,13 +162,13 @@ public static class EbObjectExtensions
     }
 
     /// <param name="enumerable">The enumerable.</param>
-    /// <typeparam name="T">The type of elements in <paramref name="enumerable" />.</typeparam>
+    /// <typeparam name="T">The type of elements in <see cref="IEnumerable{T}" />.</typeparam>
     extension<T>(IEnumerable<T>? enumerable)
     {
         /// <summary>
-        ///     Indicates that <paramref name="enumerable" /> is null or empty.
+        ///     Indicates that <see cref="IEnumerable{T}" /> is null or empty.
         /// </summary>
-        /// <returns>true if <paramref name="enumerable" /> null or empty; otherwise false.</returns>
+        /// <returns>true if <see cref="IEnumerable{T}" /> null or empty; otherwise false.</returns>
         [Pure]
         [MemberNotNullWhen(false)]
         public bool IsNullOrEmpty()

@@ -7,10 +7,10 @@ public class ScheduledTestJob : IJob
     public static int Times { get; private set; }
     public static bool IsCalled { get; private set; }
 
-    public Task Execute(IJobExecutionContext context)
+    public ValueTask Execute(IJobExecutionContext context, CancellationToken cancellationToken = default)
     {
         IsCalled = true;
         Times++;
-        return Task.CompletedTask;
+        return ValueTask.CompletedTask;
     }
 }

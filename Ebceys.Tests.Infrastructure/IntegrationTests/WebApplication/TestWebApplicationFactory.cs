@@ -70,7 +70,9 @@ public abstract class TestWebApplicationFactory<TStartup> : WebApplicationFactor
     }
 
     /// <inheritdoc />
+#pragma warning disable CS0672 // Member overrides obsolete member
     protected override TestServer CreateServer(IWebHostBuilder builder)
+#pragma warning restore CS0672 // Member overrides obsolete member
     {
         return base.CreateServer(new WebHostBuilderDecorator(builder));
     }
@@ -151,7 +153,7 @@ public abstract class TestWebApplicationFactory<TStartup> : WebApplicationFactor
             return inner.UseServiceProviderFactory(factory);
         }
 
-        public IDictionary<object, object> Properties { get; }
+        public IDictionary<object, object> Properties { get; } = null!;
     }
 
     private class WebHostBuilderDecorator(IWebHostBuilder inner) : IWebHostBuilder

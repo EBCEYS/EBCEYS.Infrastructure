@@ -21,7 +21,7 @@ public static class EbIServiceCollectionExtensions
         /// </summary>
         /// <typeparam name="TValidator">The abstract validator.</typeparam>
         /// <typeparam name="TBody">The body.</typeparam>
-        /// <returns>The <paramref name="services" /> instance.</returns>
+        /// <returns>The <see cref="IServiceCollection" /> instance.</returns>
         public IServiceCollection AddValidator<TValidator, TBody>()
             where TValidator : AbstractValidator<TBody>
         {
@@ -30,12 +30,12 @@ public static class EbIServiceCollectionExtensions
         }
 
         /// <summary>
-        ///     Adds command to <paramref name="services" /> as scoped service.
+        ///     Adds command to <see cref="IServiceCollection" /> as scoped service.
         /// </summary>
         /// <typeparam name="TCommand">The command implementation.</typeparam>
         /// <typeparam name="TContext">The command context.</typeparam>
         /// <typeparam name="TResult">The command result.</typeparam>
-        /// <returns>The <paramref name="services" /> instance.</returns>
+        /// <returns>The <see cref="IServiceCollection" /> instance.</returns>
         public IServiceCollection AddScopedCommand<TCommand, TContext, TResult>()
             where TCommand : class, ICommand<TContext, TResult>
         {
@@ -44,12 +44,12 @@ public static class EbIServiceCollectionExtensions
         }
 
         /// <summary>
-        ///     Adds command to <paramref name="services" /> as singleton service.
+        ///     Adds command to <see cref="IServiceCollection" /> as singleton service.
         /// </summary>
         /// <typeparam name="TCommand">The command implementation.</typeparam>
         /// <typeparam name="TContext">The command context.</typeparam>
         /// <typeparam name="TResult">The command result.</typeparam>
-        /// <returns>The <paramref name="services" /> instance.</returns>
+        /// <returns>The <see cref="IServiceCollection" /> instance.</returns>
         public IServiceCollection AddSingletonCommand<TCommand, TContext, TResult>()
             where TCommand : class, ICommand<TContext, TResult>
         {
@@ -58,12 +58,12 @@ public static class EbIServiceCollectionExtensions
         }
 
         /// <summary>
-        ///     Adds command to <paramref name="services" /> as transient service.
+        ///     Adds command to <see cref="IServiceCollection" /> as transient service.
         /// </summary>
         /// <typeparam name="TCommand">The command implementation.</typeparam>
         /// <typeparam name="TContext">The command context.</typeparam>
         /// <typeparam name="TResult">The command result.</typeparam>
-        /// <returns>The <paramref name="services" /> instance.</returns>
+        /// <returns>The <see cref="IServiceCollection" /> instance.</returns>
         public IServiceCollection AddTransientCommand<TCommand, TContext, TResult>()
             where TCommand : class, ICommand<TContext, TResult>
         {
@@ -72,9 +72,9 @@ public static class EbIServiceCollectionExtensions
         }
 
         /// <summary>
-        ///     Adds the <see cref="JwtValidator" /> to <paramref name="services" />.
+        ///     Adds the <see cref="JwtValidator" /> to <see cref="IServiceCollection" />.
         /// </summary>
-        /// <returns>The <paramref name="services" />.</returns>
+        /// <returns>The <see cref="IServiceCollection" />.</returns>
         public IServiceCollection AddJwtValidator()
         {
             services.TryAddTransient<IJwtValidator, JwtValidator>();

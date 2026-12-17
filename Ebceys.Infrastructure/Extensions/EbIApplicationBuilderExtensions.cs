@@ -12,7 +12,7 @@ internal static class EbIApplicationBuilderExtensions
     extension(IApplicationBuilder app)
     {
         /// <summary>
-        ///     Adds the <see cref="RequestLoggingMiddleware" /> to <paramref name="app" />.
+        ///     Adds the <see cref="RequestLoggingMiddleware" /> to <see cref="IApplicationBuilder" />.
         /// </summary>
         public void UseRequestLogging()
         {
@@ -20,7 +20,7 @@ internal static class EbIApplicationBuilderExtensions
         }
 
         /// <summary>
-        ///     Adds the <see cref="ExceptionCatcherMiddleware" /> to <paramref name="app" />.
+        ///     Adds the <see cref="ExceptionCatcherMiddleware" /> to <see cref="IApplicationBuilder" />.
         /// </summary>
         public void UseExceptionCatcher()
         {
@@ -28,7 +28,7 @@ internal static class EbIApplicationBuilderExtensions
         }
 
         /// <summary>
-        ///     Adds the <see cref="RequestMetricsMiddleware" /> to <paramref name="app" />.
+        ///     Adds the <see cref="RequestMetricsMiddleware" /> to <see cref="IApplicationBuilder" />.
         /// </summary>
         public void UseRequestMetrics()
         {

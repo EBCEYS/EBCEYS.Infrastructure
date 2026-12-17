@@ -28,8 +28,6 @@ public static class SchedulingExtensions
         services.AddQuartz(opts =>
         {
             opts.UseInMemoryStore();
-            opts.InterruptJobsOnShutdownWithWait = true;
-            opts.InterruptJobsOnShutdown = true;
             opts.UseDefaultThreadPool();
         });
         services.AddQuartzHostedService(opts =>
@@ -73,7 +71,7 @@ public static class SchedulingExtensions
             .WithSimpleSchedule(x => x.WithInterval(interval).RepeatForever())
             .Build();
 
-        await scheduler.ScheduleJob(jobDetail, trigger, cancellationToken);
+        await scheduler.ScheduleJob(jobDetail, trigger, ScheduleJobOptions.Replacing, cancellationToken);
     }
 
     /// <summary>
@@ -103,6 +101,6 @@ public static class SchedulingExtensions
             .WithCronSchedule(cronExpression)
             .Build();
 
-        await scheduler.ScheduleJob(jobDetail, trigger, cancellationToken);
+        await scheduler.ScheduleJob(jobDetail, trigger, ScheduleJobOptions.Replacing, cancellationToken);
     }
 }

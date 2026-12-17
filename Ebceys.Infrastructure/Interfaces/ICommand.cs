@@ -18,6 +18,6 @@ public interface ICommand<in TContext, TResult>
     /// </summary>
     /// <param name="context">The command context.</param>
     /// <param name="token">The cancellation token.</param>
-    /// <returns>The <see cref="Task{TResult}" /> with specified result instance of <see cref="TResult" />.</returns>
+    /// <returns>The <see cref="Task{TResult}" /> with specified result instance of <typeparamref name="TResult" />.</returns>
     Task<TResult> ExecuteAsync(TContext context, CancellationToken token = default);
 }

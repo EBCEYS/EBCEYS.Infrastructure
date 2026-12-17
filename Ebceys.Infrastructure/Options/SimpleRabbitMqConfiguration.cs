@@ -42,7 +42,7 @@ public record SimpleRabbitMqConfiguration
     public string? RoutingKey { get; init; }
 
     /// <summary>
-    ///     The timeout for callback. Sets the availability to use <see cref="EbRabbitMqClient.SendRequestAsync{T}" />.
+    ///     The timeout for callback. Sets the availability to use <see cref="EbRabbitMqClient" /> SendRequest methods.
     /// </summary>
     public TimeSpan? TimeoutCallback { get; init; }
 
@@ -83,11 +83,9 @@ public record SimpleRabbitMqConfiguration
                 ThrowServerExceptionsOnReceivingResponse = true
             });
         if (TimeoutCallback is not null)
-        {
             builder.AddCallbackConfiguration(new CallbackRabbitMQConfiguration(
                 new QueueConfiguration(QueueNameCallback!, QueueNameCallback, autoDelete: true),
                 TimeoutCallback!.Value, new ExchangeConfiguration(ExNameCallback!, ExTypeCallback, autoDelete: true)));
-        }
 
         return builder.Build();
     }
@@ -104,15 +102,13 @@ public static class SimpleRabbitMqConfigurationExtensions
     extension(SimpleRabbitMqConfiguration? configuration)
     {
         /// <summary>
-        ///     Validates the <paramref name="configuration" />.
+        ///     Validates the <see cref="SimpleRabbitMqConfiguration" />.
         /// </summary>
-        /// <exception cref="ValidationException">Throw if <paramref name="configuration" /> is not valid.</exception>
+        /// <exception cref="ValidationException">Throw if <see cref="SimpleRabbitMqConfiguration" /> is not valid.</exception>
         public SimpleRabbitMqConfiguration Validate()
         {
             if (configuration is null)
-            {
                 throw new ValidationException($"The {nameof(SimpleRabbitMqConfiguration)} cannot be null!)");
-            }
 
             Validator.ValidateAndThrow(configuration);
 
