@@ -1,4 +1,5 @@
 {
+  "docfx_version": "2.82.0+313077c44426d596596696a799f0d672bf347920",
   "source_base_path": "/home/runner/work/EBCEYS.Infrastructure/EBCEYS.Infrastructure",
   "xrefmap": "xrefmap.yml",
   "files": [
@@ -708,7 +709,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "Ebceys.Infrastructure.Helpers.CommandExecutor",
-      "Summary": "<p sourcefile=\"api/Ebceys.Infrastructure.Helpers.CommandExecutor.yml\" sourcestartlinenumber=\"1\">Singleton command executor that resolves ICommand&lt;TContext,TResult&gt; implementations\nfrom the root <xref href=\"System.IServiceProvider\" data-throw-if-not-resolved=\"false\"></xref> and executes them with diagnostic logging.</p>\n"
+      "Summary": "<p sourcefile=\"api/Ebceys.Infrastructure.Helpers.CommandExecutor.yml\" sourcestartlinenumber=\"1\">Singleton command executor that resolves <xref href=\"Ebceys.Infrastructure.Interfaces.ICommand%602\" data-throw-if-not-resolved=\"false\"></xref> implementations\nfrom the root <xref href=\"System.IServiceProvider\" data-throw-if-not-resolved=\"false\"></xref> and executes them with diagnostic logging.</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -736,7 +737,7 @@
       "Uid": null,
       "IsMRef": true,
       "Title": "Ebceys.Infrastructure.Helpers.IScopedCommandExecutor",
-      "Summary": "<p sourcefile=\"api/Ebceys.Infrastructure.Helpers.IScopedCommandExecutor.yml\" sourcestartlinenumber=\"1\">Scoped command executor interface. Resolves ICommand&lt;TContext,TResult&gt; from the current DI scope,\nensuring proper scoped service lifetime management (e.g., DbContext, scoped repositories).</p>\n"
+      "Summary": "<p sourcefile=\"api/Ebceys.Infrastructure.Helpers.IScopedCommandExecutor.yml\" sourcestartlinenumber=\"1\">Scoped command executor interface. Resolves <xref href=\"Ebceys.Infrastructure.Interfaces.ICommand%602\" data-throw-if-not-resolved=\"false\"></xref> from the current DI scope,\nensuring proper scoped service lifetime management (e.g., DbContext, scoped repositories).</p>\n"
     },
     {
       "type": "ManagedReference",
@@ -3430,11 +3431,11 @@
       "type": "Toc",
       "source_relative_path": "api/toc.yml",
       "output": {
-        ".json": {
-          "relative_path": "api/toc.json"
-        },
         ".html": {
           "relative_path": "api/toc.html"
+        },
+        ".json": {
+          "relative_path": "api/toc.json"
         }
       },
       "version": ""
@@ -3453,11 +3454,11 @@
       "type": "Toc",
       "source_relative_path": "toc.yml",
       "output": {
-        ".json": {
-          "relative_path": "toc.json"
-        },
         ".html": {
           "relative_path": "toc.html"
+        },
+        ".json": {
+          "relative_path": "toc.json"
         }
       },
       "version": ""

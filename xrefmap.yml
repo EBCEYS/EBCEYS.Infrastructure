@@ -646,12 +646,12 @@ references:
   fullName.vb: Ebceys.Infrastructure.AuthorizationTestApplication.SchedulingJobs.LogSomeJob.New
   nameWithType: LogSomeJob.LogSomeJob
   nameWithType.vb: LogSomeJob.New
-- uid: Ebceys.Infrastructure.AuthorizationTestApplication.SchedulingJobs.LogSomeJob.Execute(Quartz.IJobExecutionContext)
-  name: Execute(IJobExecutionContext)
-  href: api/Ebceys.Infrastructure.AuthorizationTestApplication.SchedulingJobs.LogSomeJob.html#Ebceys_Infrastructure_AuthorizationTestApplication_SchedulingJobs_LogSomeJob_Execute_Quartz_IJobExecutionContext_
-  commentId: M:Ebceys.Infrastructure.AuthorizationTestApplication.SchedulingJobs.LogSomeJob.Execute(Quartz.IJobExecutionContext)
-  fullName: Ebceys.Infrastructure.AuthorizationTestApplication.SchedulingJobs.LogSomeJob.Execute(Quartz.IJobExecutionContext)
-  nameWithType: LogSomeJob.Execute(IJobExecutionContext)
+- uid: Ebceys.Infrastructure.AuthorizationTestApplication.SchedulingJobs.LogSomeJob.Execute(Quartz.IJobExecutionContext,System.Threading.CancellationToken)
+  name: Execute(IJobExecutionContext, CancellationToken)
+  href: api/Ebceys.Infrastructure.AuthorizationTestApplication.SchedulingJobs.LogSomeJob.html#Ebceys_Infrastructure_AuthorizationTestApplication_SchedulingJobs_LogSomeJob_Execute_Quartz_IJobExecutionContext_System_Threading_CancellationToken_
+  commentId: M:Ebceys.Infrastructure.AuthorizationTestApplication.SchedulingJobs.LogSomeJob.Execute(Quartz.IJobExecutionContext,System.Threading.CancellationToken)
+  fullName: Ebceys.Infrastructure.AuthorizationTestApplication.SchedulingJobs.LogSomeJob.Execute(Quartz.IJobExecutionContext, System.Threading.CancellationToken)
+  nameWithType: LogSomeJob.Execute(IJobExecutionContext, CancellationToken)
 - uid: Ebceys.Infrastructure.AuthorizationTestApplication.SchedulingJobs.LogSomeJob.Execute*
   name: Execute
   href: api/Ebceys.Infrastructure.AuthorizationTestApplication.SchedulingJobs.LogSomeJob.html#Ebceys_Infrastructure_AuthorizationTestApplication_SchedulingJobs_LogSomeJob_Execute_
@@ -7556,12 +7556,12 @@ references:
   commentId: T:Ebceys.Infrastructure.Tests.ScheduledTests.Helpers.ScheduledTestJob
   fullName: Ebceys.Infrastructure.Tests.ScheduledTests.Helpers.ScheduledTestJob
   nameWithType: ScheduledTestJob
-- uid: Ebceys.Infrastructure.Tests.ScheduledTests.Helpers.ScheduledTestJob.Execute(Quartz.IJobExecutionContext)
-  name: Execute(IJobExecutionContext)
-  href: api/Ebceys.Infrastructure.Tests.ScheduledTests.Helpers.ScheduledTestJob.html#Ebceys_Infrastructure_Tests_ScheduledTests_Helpers_ScheduledTestJob_Execute_Quartz_IJobExecutionContext_
-  commentId: M:Ebceys.Infrastructure.Tests.ScheduledTests.Helpers.ScheduledTestJob.Execute(Quartz.IJobExecutionContext)
-  fullName: Ebceys.Infrastructure.Tests.ScheduledTests.Helpers.ScheduledTestJob.Execute(Quartz.IJobExecutionContext)
-  nameWithType: ScheduledTestJob.Execute(IJobExecutionContext)
+- uid: Ebceys.Infrastructure.Tests.ScheduledTests.Helpers.ScheduledTestJob.Execute(Quartz.IJobExecutionContext,System.Threading.CancellationToken)
+  name: Execute(IJobExecutionContext, CancellationToken)
+  href: api/Ebceys.Infrastructure.Tests.ScheduledTests.Helpers.ScheduledTestJob.html#Ebceys_Infrastructure_Tests_ScheduledTests_Helpers_ScheduledTestJob_Execute_Quartz_IJobExecutionContext_System_Threading_CancellationToken_
+  commentId: M:Ebceys.Infrastructure.Tests.ScheduledTests.Helpers.ScheduledTestJob.Execute(Quartz.IJobExecutionContext,System.Threading.CancellationToken)
+  fullName: Ebceys.Infrastructure.Tests.ScheduledTests.Helpers.ScheduledTestJob.Execute(Quartz.IJobExecutionContext, System.Threading.CancellationToken)
+  nameWithType: ScheduledTestJob.Execute(IJobExecutionContext, CancellationToken)
 - uid: Ebceys.Infrastructure.Tests.ScheduledTests.Helpers.ScheduledTestJob.Execute*
   name: Execute
   href: api/Ebceys.Infrastructure.Tests.ScheduledTests.Helpers.ScheduledTestJob.html#Ebceys_Infrastructure_Tests_ScheduledTests_Helpers_ScheduledTestJob_Execute_
